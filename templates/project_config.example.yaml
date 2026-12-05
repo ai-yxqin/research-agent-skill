@@ -1,0 +1,49 @@
+# Example project configuration for research-agent-skill (v0.1.0)
+# Copy this file to your local working directory as `project_config.yaml` (gitignored)
+# and replace all placeholder values before starting Phase 1 (Audit).
+
+project:
+  name: "example-research-project"
+  target_venue: "<TARGET_VENUE>"
+  seed_list: [0, 1, 2]
+
+workspace:
+  # Must physically exist and use ASCII-only characters without spaces (Rule-Preflight-Env)
+  local_ascii_cwd: "C:/work/research_workspace"
+  manuscript_dir: "C:/work/research_workspace/manuscript"
+
+remote:
+  host: "<REMOTE_HOST>"                  # SSH config alias, e.g., gpu-node-01
+  python_bin: "/opt/conda/envs/research/bin/python"
+  ssh_connect_timeout_sec: 10
+  max_ssh_roundtrips_per_turn: 1         # Enforces Rule-Atomic-SSH
+
+paths:
+  # Treated strictly as read-only (Rule-Scope-Immutable-Upstream)
+  immutable_upstream_dirs:
+    - "/data/<PROJECT_ROOT>/src"
+    - "/data/<PROJECT_ROOT>/datasets"
+    - "/data/<PROJECT_ROOT>/published_baselines"
+  # All new scripts, logs, and outputs MUST live inside this prefix
+  writable_output_root: "<OUTPUT_ROOT>"  # e.g., /data/<PROJECT_ROOT>/runs/exp_YYYYMMDD
+
+gpu_policy:
+  available_gpu_ids: [0, 1, 2, 3]
+  save_intermediate_checkpoints: false   # Rule-Disk-Hygiene: disable full .pth dumps by default
+  min_free_disk_gb: 50
+  health_check_wait_sec: 15              # Rule-Detached-Launch-Verify
+
+agents:
+  planner_model: "<PLANNER_MODEL>"
+  executor_model: "<EXECUTOR_MODEL>"
+  executor_reasoning_effort: "low"       # Reduces turn latency for atomic SSH calls
+  require_verbatim_stdout: true          # Rule-Verbatim-Evidence
+
+paper_audit:
+  forbidden_terms:
+    - "InternalCodename"
+    - "Exp-1A"
+    - "Exp-1B"
+    - "<STALE_METRIC>"
+  check_figures: true
+  check_unicode_typography: true
