@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local project configuration & runtime outputs
+/project_config.yaml
+*.local.yaml
+*.log
+runs/
+outputs/
+/existing_inventory.md
+/EXPERIMENT_LOG.md
+/HUMAN_REVIEW.md
+/HANDOVER.md
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
